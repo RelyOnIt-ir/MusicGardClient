@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!--
+    This is a backport of Material's BottomSheetBehavior that intentionally uses Material's
+    internal helpers that are not public API.
+    -->
+    <issue id="RestrictedApi">
+        <ignore path="src/main/java/com/google/android/material/bottomsheet/" />
+    </issue>
+    <issue id="WrongConstant">
+        <ignore path="src/main/java/com/google/android/material/bottomsheet/" />
+    </issue>
+
+    <!--
+    Name is a sealed interface whose implementations are data classes, so equals() is
+    implemented by the concrete types even though lint cannot see it from the interface.
+    -->
+    <issue id="DiffUtilEquals">
+        <ignore path="src/main/java/org/oxycblt/auxio/detail/list/ArtistDetailListAdapter.kt" />
+        <ignore path="src/main/java/org/oxycblt/auxio/playback/decision/ArtistPlaybackChoiceAdapter.kt" />
+        <ignore path="src/main/java/org/oxycblt/auxio/detail/decision/ArtistShowChoice.kt" />
+        <ignore path="src/main/java/org/oxycblt/auxio/playback/decision/GenrePlaybackChoiceAdapter.kt" />
+        <ignore path="src/main/java/org/oxycblt/auxio/list/recycler/ViewHolders.kt" />
+    </issue>
+</lint>

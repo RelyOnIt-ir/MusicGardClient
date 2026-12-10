@@ -105,7 +105,10 @@ private data class IntelligentKnownName(override val raw: String, override val s
 
         // Transliterate to latin if available. Text that is already entirely latin is left
         // untouched by Any-Latin, so skip the (expensive) transliteration pass for it.
-        if (stripped.any { it >= FIRST_NON_LATIN_CHAR }) {
+        if (
+            stripped.any { it >= FIRST_NON_LATIN_CHAR } &&
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
+        ) {
             latinTransliterator?.let { stripped = it.transliterate(stripped) }
         }
 

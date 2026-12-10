@@ -43,7 +43,7 @@ import timber.log.Timber as L
  *
  * @author Alexander Capehart (OxygenCobalt)
  */
-@OptIn(markerClass = [UnstableApi::class])
+@UnstableApi
 class ReplayGainAudioProcessor
 @Inject
 constructor(
