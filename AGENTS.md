@@ -1,35 +1,35 @@
-# راهنمای کار روی MusicGardClient
+# Working on MusicGardClient
 
-این راهنما برای کل مخزن است. فرمان‌ها را از ریشهٔ پروژه و با `./gradlew` اجرا کنید. نام ریشه در Gradle همچنان `Auxio` است.
+This guide covers the whole repository. Run commands from the project root with `./gradlew`. The Gradle root project name is still `Auxio`.
 
-## ساختار کد
+## Code layout
 
-- `app/src/main/java/org/oxycblt/auxio/`: رابط کاربری، تنظیمات و پخش. برای تغییر رفتار پخش از `playback/` و برای تغییر یک صفحه از بستهٔ همان قابلیت، مثل `home/` یا `search/`، شروع کنید. منابع رابط کاربری در `app/src/main/res/` هستند.
-- `musikr/src/main/java/org/oxycblt/musikr/`: خواندن فایل‌ها، تفسیر تگ‌ها، ساخت کتابخانهٔ موسیقی و کش. تست‌ها زیر `musikr/src/test/java/` با همان ساختار بسته قرار دارند.
-- `media/` یک ساخت مستقل Gradle برای Media3 و یک زیرماژول Git است. `musikr/src/main/cpp/` کد بومی و اسکریپت ساخت TagLib را دارد؛ خود `taglib/` نیز زیرماژول است.
+- `app/src/main/java/org/oxycblt/auxio/`: UI, settings, and playback. For playback behavior start in `playback/`; for a single screen start in the package for that feature, such as `home/` or `search/`. UI resources live in `app/src/main/res/`.
+- `musikr/src/main/java/org/oxycblt/musikr/`: file reading, tag interpretation, library building, and caching. Tests live under `musikr/src/test/java/` mirroring the same package structure.
+- `media/` is a standalone Gradle build for Media3 and a Git submodule. `musikr/src/main/cpp/` holds native code and the TagLib build script; `taglib/` itself is also a submodule.
 
-## راه‌اندازی
+## Setup
 
-1. پس از کلون، `git submodule update --init --recursive` را اجرا کنید. از نسخه‌های ثبت‌شده در مخزن استفاده کنید.
-2. برای Gradle از JDK 21 شرکت JetBrains استفاده کنید. نسخه‌های SDK و NDK در `build.gradle` ریشه مشخص شده‌اند؛ هنگام نگارش، SDK هدف ۳۷ و NDK برابر `28.2.13676358` است. برای ساخت بومی، Ninja و CMake لازم‌اند؛ اسکریپت TagLib در نبود CMake روی PATH، نسخهٔ `3.22.1` را در SDK جست‌وجو می‌کند.
-3. مسیر واقعی SDK را با `sdk.dir` در `local.properties` ریشه تنظیم کنید. برای همگام‌سازی Android Studio همین مقدار را در `media/local.properties` هم بنویسید؛ در غیر این صورت ماژول FFmpeg ممکن است حتی با وجود NDK نصب‌شده خطای «SDK location not found» بدهد. این دو فایل محلی‌اند.
-4. پلاگین‌ها و وابستگی‌های Gradle را از `https://maven.myket.ir/` بگیرید. مخزن جداگانه به ماژول‌ها اضافه نکنید؛ پروژه از `FAIL_ON_PROJECT_REPOS` استفاده می‌کند. اتصال به میزبان مایکت باید مستقیم باشد. اگر برای میزبان دیگری پروکسی لازم است، آن را محلی تنظیم کنید و آدرس یا اعتبارنامهٔ پروکسی را در مخزن ننویسید. در این محیط، فهرست آرشیوهای SDK مایکت در `../sdk-archives.csv` است.
+1. After cloning, run `git submodule update --init --recursive`. Use the revisions recorded in the repository.
+2. Use JetBrains JDK 21 for Gradle. SDK and NDK versions are pinned in the root `build.gradle`; at the time of writing, target SDK is 37 and NDK is `28.2.13676358`. Native builds need Ninja and CMake; when CMake is not on `PATH`, the TagLib script falls back to the `3.22.1` copy in the SDK.
+3. Set the real SDK path via `sdk.dir` in the root `local.properties`. For Android Studio sync, write the same value into `media/local.properties` as well; otherwise the FFmpeg module can fail with "SDK location not found" even when the NDK is installed. Both files are local-only.
+4. Fetch Gradle plugins and dependencies from `https://maven.myket.ir/`. Do not add per-module repositories; the project uses `FAIL_ON_PROJECT_REPOS`. Connections to the Myket host must be direct. If another host needs a proxy, configure it locally and never write the proxy address or credentials into the repository. In this environment the Myket SDK archive list is at `../sdk-archives.csv`.
 
-## ساخت و تست
+## Build and test
 
-| هدف | فرمان از ریشه |
+| Goal | Command from the root |
 | --- | --- |
-| ساخت APK دیباگ | `./gradlew :app:assembleDebug` |
-| اجرای تست‌های واحد کتابخانه | `./gradlew :musikr:testDebugUnitTest` |
-| اجرای یک تست مرتبط با تغییر | `./gradlew :musikr:testDebugUnitTest --tests 'org.oxycblt.musikr.tag.interpret.NamingTest'` |
-| بررسی قالب‌بندی | `./gradlew spotlessCheck` |
-| بررسی Android Lint | `./gradlew :app:lintDebug :musikr:lintDebug` |
-| ساخت و بررسی کامل پروژه | `./gradlew build` |
+| Build the debug APK | `./gradlew :app:assembleDebug` |
+| Run the library unit tests | `./gradlew :musikr:testDebugUnitTest` |
+| Run a single test related to your change | `./gradlew :musikr:testDebugUnitTest --tests 'org.oxycblt.musikr.tag.interpret.NamingTest'` |
+| Check formatting | `./gradlew spotlessCheck` |
+| Run Android Lint | `./gradlew :app:lintDebug :musikr:lintDebug` |
+| Full build and checks | `./gradlew build` |
 
-ابتدا تست مرتبط با تغییر را اجرا کنید. برای مثال، اگر منطق تفسیر تگ تغییر کرده، تست همان رفتار را در بستهٔ `tag/` اضافه یا اصلاح کنید. APK دیباگ در `app/build/outputs/apk/debug/app-debug.apk` قرار می‌گیرد. اگر در زمان ساخت حافظه کم آمد، ابتدا `./gradlew build --max-workers=1` را امتحان کنید.
+Run the test related to your change first. For example, if you changed tag interpretation logic, add or adjust the matching test in the `tag/` package. The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`. If the build runs low on memory, try `./gradlew build --max-workers=1` first.
 
-## قراردادهای تغییر
+## Change conventions
 
-- مطابق `.github/CONTRIBUTING.md`، کد جدید اندروید را با Kotlin بنویسید؛ استثنای مستند، مؤلفهٔ رابط کاربری است که از پروژهٔ دیگری وارد می‌شود. وابستگی‌ها باید با انتشار در F-Droid سازگار باشند.
-- قالب Kotlin با ktfmt و قالب C++ با `eclipse-cdt.xml` تعریف شده است. Spotless سرآیندها را نیز با `NOTICE` تطبیق می‌دهد. بعد از `./gradlew spotlessApply` تفاوت‌ها را بازبینی کنید تا تغییر قالب‌بندی نامرتبط وارد نشود.
-- برای تغییر عمدی یک زیرماژول، ابتدا کامیت آن را در مخزن قابل‌دسترسی منتشر کنید و سپس اشاره‌گر زیرماژول را در پروژهٔ اصلی ثبت کنید. پوشه‌های تولیدشده مانند `musikr/src/main/cpp/taglib/pkg/`، خروجی‌های ساخت و تنظیمات محلی SDK را کامیت نکنید.
+- Per `.github/CONTRIBUTING.md`, write new Android code in Kotlin; the documented exception is a UI component vendored from another project. Dependencies must be compatible with distribution on F-Droid.
+- Kotlin formatting uses ktfmt and C++ formatting uses `eclipse-cdt.xml`. Spotless also matches headers against `NOTICE`. After `./gradlew spotlessApply`, review the diff so unrelated formatting changes do not sneak in.
+- To intentionally change a submodule, first publish its commit to a reachable remote, then record the submodule pointer in the main project. Do not commit generated directories such as `musikr/src/main/cpp/taglib/pkg/`, build outputs, or local SDK settings.
