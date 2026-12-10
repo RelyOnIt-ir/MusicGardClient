@@ -63,7 +63,8 @@ precise/original dates, sort tags, and more
 - Search functionality
 - Headset autoplay
 - Stylish widgets that automatically adapt to their size
-- Completely private and offline
+- Completely private and offline local library, plus an optional server track browser
+  (Home → More → Server tracks)
 - No rounded album covers (if you want them)
 
 ## Permissions
@@ -71,7 +72,15 @@ precise/original dates, sort tags, and more
 - Storage (`READ_MEDIA_AUDIO`, `READ_EXTERNAL_STORAGE`) to read and play your music files
 - Services (`FOREGROUND_SERVICE`, `WAKE_LOCK`) to keep the music playing in the background
 - Notifications (`POST_NOTIFICATION`) to indicate ongoing playback and music loading
+- Network (`INTERNET`) to list tracks from a backend server, if one is configured
 
+## Server tracks
+
+The server track browser reads `GET /tracks` with `offset` and `limit` pagination. Debug
+builds point at `http://10.0.2.2:8000` (the development machine as seen from an Android
+emulator) and can be pointed elsewhere at Settings → API base URL, without a rebuild;
+clear that field to restore the default. Release builds use the `tracksBaseUrl` Gradle
+property, for example `tracksBaseUrl=https://your-server` in your user Gradle properties.
 ## Donate
 
 You can support Auxio's development through [my Github Sponsors page](https://github.com/sponsors/OxygenCobalt). Get the ability to prioritize features and have your profile added to the README, Release Changelogs, and even the app itself!

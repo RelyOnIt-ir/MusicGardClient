@@ -438,6 +438,20 @@
     <!-- As in "Dynamic Colors"/Material You theming -->
     <string name="clr_dynamic">Dynamic</string>
 
+    <!-- Server Tracks Namespace | Backend track browser -->
+    <eat-comment />
+
+    <string name="server_tracks">Server tracks</string>
+    <string name="server_tracks_empty">No tracks on this page.</string>
+    <string name="server_tracks_error">Couldn’t load tracks from the server.</string>
+    <string name="server_tracks_page">Page %1$d</string>
+    <string name="server_tracks_previous">Previous</string>
+    <string name="server_tracks_next">Next</string>
+    <!-- Debug-only setting for the backend the track browser connects to -->
+    <string name="server_tracks_base_url">API base URL</string>
+    <string name="server_tracks_base_url_hint">Enter the server address. Leave it blank to use the default.</string>
+    <string name="server_tracks_invalid_url">Enter an HTTP or HTTPS server address without credentials, a query, or a fragment.</string>
+
     <!-- Format Namespace | Value formatting/plurals -->
     <eat-comment />
 

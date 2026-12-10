@@ -17,6 +17,8 @@ This guide covers the whole repository. Run commands from the project root with 
 
 ## Build and test
 
+For routine tasks, run Android Lint for the affected modules. Sync Gradle only when needed. Do not run a full build or assemble an APK unless requested.
+
 | Goal | Command from the root |
 | --- | --- |
 | Build the debug APK | `./gradlew :app:assembleDebug` |
@@ -26,7 +28,7 @@ This guide covers the whole repository. Run commands from the project root with 
 | Run Android Lint | `./gradlew :app:lintDebug :musikr:lintDebug` |
 | Full build and checks | `./gradlew build` |
 
-Run the test related to your change first. For example, if you changed tag interpretation logic, add or adjust the matching test in the `tag/` package. The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`. If the build runs low on memory, try `./gradlew build --max-workers=1` first.
+When tests are needed, run the one related to your change first. The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`. If a requested build runs low on memory, try `./gradlew build --max-workers=1`.
 
 ## Change conventions
 

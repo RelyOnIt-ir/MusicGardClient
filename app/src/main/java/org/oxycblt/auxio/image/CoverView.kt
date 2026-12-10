@@ -472,6 +472,15 @@ constructor(context: Context, attrs: AttributeSet? = null, @AttrRes defStyleAttr
             squareishShapeAppearance,
         )
 
+    /**
+     * Bind a remote cover image to this view.
+     *
+     * @param url The HTTP(S) URL of the cover image, or null if there is no cover.
+     * @param desc The content description to describe the bound image.
+     */
+    fun bind(url: String?, desc: String) =
+        bindImpl({ url }, desc, R.drawable.ic_album_24, squareishShapeAppearance)
+
     private fun bindImpl(
         img: (Size) -> Any?,
         desc: String,

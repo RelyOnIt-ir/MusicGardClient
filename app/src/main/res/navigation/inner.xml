@@ -10,6 +10,9 @@
         android:label="home_fragment"
         tools:layout="@layout/fragment_home">
         <action
+            android:id="@+id/server_tracks"
+            app:destination="@id/server_tracks_fragment" />
+        <action
             android:id="@+id/search"
             app:destination="@id/search_fragment" />
         <action
@@ -91,6 +94,12 @@
             android:id="@+id/choose_locations"
             app:destination="@id/music_locations_dialog" />
     </fragment>
+
+    <fragment
+        android:id="@+id/server_tracks_fragment"
+        android:name="org.oxycblt.auxio.tracks.ServerTracksFragment"
+        android:label="@string/server_tracks"
+        tools:layout="@layout/fragment_server_tracks" />
 
     <dialog
         android:id="@+id/error_details_dialog"

@@ -19,16 +19,21 @@
 package org.oxycblt.auxio.settings
 
 import android.os.Bundle
+import android.text.InputType
+import android.widget.Toast
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
+import androidx.preference.EditTextPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import com.google.android.material.transition.MaterialFadeThrough
 import com.google.android.material.transition.MaterialSharedAxis
 import dagger.hilt.android.AndroidEntryPoint
+import org.oxycblt.auxio.BuildConfig
 import org.oxycblt.auxio.R
 import org.oxycblt.auxio.music.MusicViewModel
 import org.oxycblt.auxio.settings.ui.WrappedDialogPreference
+import org.oxycblt.auxio.tracks.TracksEndpoint
 import org.oxycblt.auxio.util.navigateSafe
 import timber.log.Timber as L
 
@@ -40,6 +45,41 @@ import timber.log.Timber as L
 @AndroidEntryPoint
 class RootPreferenceFragment : BasePreferenceFragment(R.xml.preferences_root) {
     private val musicModel: MusicViewModel by activityViewModels()
+
+    override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
+        super.onCreatePreferences(savedInstanceState, rootKey)
+        if (!BuildConfig.DEBUG) return
+
+        val endpoint =
+            EditTextPreference(preferenceManager.context).apply {
+                key = TracksEndpoint.KEY
+                setTitle(R.string.server_tracks_base_url)
+                setDialogTitle(R.string.server_tracks_base_url)
+                setDialogMessage(R.string.server_tracks_base_url_hint)
+                summaryProvider =
+                    Preference.SummaryProvider<EditTextPreference> {
+                        TracksEndpoint.current(it.context)
+                    }
+                setOnBindEditTextListener {
+                    it.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
+                    it.hint = BuildConfig.TRACKS_BASE_URL
+                }
+                setOnPreferenceChangeListener { _, value ->
+                    val url = value as String
+                    val valid = url.isBlank() || TracksEndpoint.isValid(url)
+                    if (!valid) {
+                        Toast.makeText(
+                                context,
+                                R.string.server_tracks_invalid_url,
+                                Toast.LENGTH_LONG,
+                            )
+                            .show()
+                    }
+                    valid
+                }
+            }
+        preferenceScreen.addPreference(endpoint)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
